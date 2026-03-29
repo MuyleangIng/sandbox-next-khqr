@@ -65,6 +65,9 @@ export async function POST(req: Request) {
     return json({ ...parsed, tranID: signed.tranID });
   } catch (error) {
     const { message, status } = getRouteError(error, 'Unable to create KHQR checkout');
-    return json({ error: message }, status);
+    const cause = error instanceof Error && 'cause' in error && error.cause instanceof Error
+      ? error.cause.message
+      : undefined;
+    return json({ error: message, ...(cause ? { cause } : {}) }, status);
   }
 }
