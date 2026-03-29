@@ -2,7 +2,6 @@ import {
   createSignedCheckoutFields,
   parseCheckoutPage,
   extractCheckoutError,
-  requireEnv,
   requireString,
   parseAmount,
   parseCurrency,
@@ -19,9 +18,9 @@ function json(data: unknown, status = 200) {
 
 export async function POST(req: Request) {
   try {
-    const apiBaseUrl = requireEnv('KOMA_API_URL');
-    const merchantId = requireEnv('KOMA_MERCHANT_ID');
-    const secretKey  = requireEnv('KOMA_SECRET_KEY');
+    const apiBaseUrl = process.env.KOMA_API_URL   ?? 'https://koma.khqr.site';
+    const merchantId = process.env.KOMA_MERCHANT_ID ?? 'ing_muyleang@bkrt';
+    const secretKey  = process.env.KOMA_SECRET_KEY  ?? '2kch7t6mqsv4abnhzkvw2zwlhgoz6yzv';
 
     const payload = await req.json() as Record<string, unknown>;
     const amount     = parseAmount(requireString(payload.amount, 'amount'));

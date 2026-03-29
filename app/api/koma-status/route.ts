@@ -1,4 +1,4 @@
-import { requireEnv, requireString, getRouteError } from 'koma-khqr/server';
+import { requireString, getRouteError } from 'koma-khqr/server';
 
 function json(data: unknown, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -9,7 +9,7 @@ function json(data: unknown, status = 200) {
 
 export async function POST(req: Request) {
   try {
-    const apiBaseUrl = requireEnv('KOMA_API_URL');
+    const apiBaseUrl = process.env.KOMA_API_URL ?? 'https://koma.khqr.site';
     const payload    = await req.json() as Record<string, unknown>;
     const md5        = requireString(payload.md5,       'md5');
     const pollToken  = requireString(payload.pollToken, 'pollToken');

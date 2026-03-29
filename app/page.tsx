@@ -7,7 +7,7 @@ const PRODUCTS = [
 ];
 
 export default async function Home() {
-  const merchantId = process.env.KOMA_MERCHANT_ID ?? '';
+  const merchantId = process.env.KOMA_MERCHANT_ID ?? 'ing_muyleang@bkrt';
 
   return (
     <main className="max-w-xl mx-auto px-5 py-12">
